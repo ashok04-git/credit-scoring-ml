@@ -1,8 +1,5 @@
-\# Credit Scoring and Creditworthiness Prediction Using Machine Learning
+# Credit Scoring and Creditworthiness Prediction Using Machine Learning
 
-
-
-## Project Overview
 ## 🚀 Live Demo
 
 Try the deployed Credit Scoring Prediction System:
@@ -11,310 +8,170 @@ Try the deployed Credit Scoring Prediction System:
 
 The application allows users to enter customer financial information and receive a creditworthiness prediction with a probability score.
 
+---
 
+## Project Overview
 
-This project is a machine learning system that predicts whether a customer is \*\*Creditworthy\*\* or \*\*High Risk\*\* based on financial and credit-related information.
-
-
+This project is a machine learning system that predicts whether a customer is **Creditworthy** or **High Risk** based on financial and credit-related information.
 
 The project covers the complete machine learning workflow:
 
+* Data exploration
+* Data preprocessing
+* Feature engineering
+* Model training
+* Model evaluation
+* Hyperparameter tuning
+* Model saving
+* New customer prediction
+* Streamlit web application
+* Git and GitHub version control
+* Cloud deployment
 
+> **Note:** This project uses a synthetic/constructed dataset for educational purposes.
 
-\* Data exploration
+---
 
-\* Data preprocessing
-
-\* Feature engineering
-
-\* Model training
-
-\* Model evaluation
-
-\* Hyperparameter tuning
-
-\* Model saving
-
-\* New customer prediction
-
-\* Streamlit web application
-
-
-
-> \*\*Note:\*\* This project uses a synthetic/constructed dataset for educational purposes.
-
-
-
-\## Objective
-
-
+## Objective
 
 The objective is to classify customers into two classes:
 
+* `0` → High Risk
+* `1` → Creditworthy
 
+The system uses financial and credit-related information to estimate the probability that a customer is creditworthy.
 
-\* `0` → High Risk
+---
 
-\* `1` → Creditworthy
+## Dataset
 
-
-
-\## Dataset
-
-
-
-The dataset contains \*\*1,000 customer records\*\* with financial and credit-related features.
-
-
+The dataset contains **1,000 customer records** with financial and credit-related features.
 
 Important features include:
 
+* Age
+* Annual Income
+* Employment Years
+* Loan Amount
+* DTI Ratio
+* Revolving Utilization
+* Open Credit Lines
+* Total Credit Limit
+* Late Payments
+* Delinquent Accounts
+* Bankruptcies
+* Credit Score
 
+---
 
-\* Age
+## Feature Engineering
 
-\* Annual Income
+Two additional features were created.
 
-\* Employment Years
+### Loan-to-Income Ratio
 
-\* Loan Amount
+The loan-to-income ratio represents the loan amount relative to annual income.
 
-\* DTI Ratio
+```text
+loan_to_income_ratio = loan_amount / annual_income
+```
 
-\* Revolving Utilization
-
-\* Open Credit Lines
-
-\* Total Credit Limit
-
-\* Late Payments
-
-\* Delinquent Accounts
-
-\* Bankruptcies
-
-\* Credit Score
-
-
-
-\## Feature Engineering
-
-
-
-Two additional features were created:
-
-
-
-\### Loan-to-Income Ratio
-
-
-
-`loan\_to\_income\_ratio = loan\_amount / annual\_income`
-
-
-
-\### High Utilization
-
-
+### High Utilization
 
 A binary feature indicating whether revolving credit utilization is greater than 30%.
 
+```text
+high_utilization = 1  if utilization > 30%
+high_utilization = 0  otherwise
+```
 
+---
 
-\## Machine Learning Models
-
-
+## Machine Learning Models
 
 The following models were evaluated:
 
+1. Logistic Regression
+2. Decision Tree
+3. Random Forest
+4. Tuned Random Forest
 
+---
 
-1\. Logistic Regression
-
-2\. Decision Tree
-
-3\. Random Forest
-
-4\. Tuned Random Forest
-
-
-
-\## Model Results
-
-
+## Model Results
 
 | Model                   |  Accuracy |   ROC-AUC |
-
 | ----------------------- | --------: | --------: |
-
 | Logistic Regression     |     83.0% |     0.918 |
-
 | Decision Tree           |     79.5% |     0.851 |
-
 | Random Forest           |     81.0% |     0.897 |
+| **Tuned Random Forest** | **84.0%** | **0.918** |
 
-| \*\*Tuned Random Forest\*\* | \*\*84.0%\*\* | \*\*0.918\*\* |
+The **Tuned Random Forest** was selected as the final model.
 
+The final tuned model achieved:
 
+* **Accuracy:** 84%
+* **ROC-AUC:** 0.918
+* **Best Cross-Validation ROC-AUC:** 0.9099
 
-The \*\*Tuned Random Forest\*\* was selected as the final model.
+---
 
+## Hyperparameter Tuning
 
+The best parameters found during hyperparameter tuning were:
 
-\## Hyperparameter Tuning
-
-
-
-Best parameters:
-
-
-
-\* `max\_depth = 5`
-
-\* `min\_samples\_split = 2`
-
-\* `n\_estimators = 100`
-
-
+* `max_depth = 5`
+* `min_samples_split = 2`
+* `n_estimators = 100`
 
 Best Cross-Validation ROC-AUC:
 
+```text
+0.9099
+```
 
-
-`0.9099`
-
-
-
-\## Important Features
-
-
-
-The most important features from the tuned Random Forest include:
-
-
-
-1\. Credit Score
-
-2\. Revolving Utilization
-
-3\. DTI Ratio
-
-4\. High Utilization
-
-5\. Late Payments
-
-
-
-\## Model Deployment
-
-
-
-The trained model was saved using Joblib:
-
-
+Final test ROC-AUC:
 
 ```text
-
-models/credit\_scoring\_model.pkl
-
+0.9178
 ```
 
+---
 
+## Important Features
 
-A Streamlit web application was created to allow users to enter customer information and receive a prediction.
+The tuned Random Forest identified the following features as the most influential:
 
+1. Credit Score
+2. Revolving Utilization
+3. DTI Ratio
+4. High Utilization
+5. Late Payments
 
+Other features included annual income, employment years, loan amount, loan-to-income ratio, age, and total credit limit.
 
-\## Project Structure
+---
 
+## Model Deployment
 
+The trained machine learning model was saved using Joblib:
 
 ```text
-
-Task1-CreditScoring/
-
-│
-
-├── data/
-
-│   ├── credit\_scoring\_dataset.csv
-
-│   └── new\_customers.csv
-
-│
-
-├── models/
-
-│   └── credit\_scoring\_model.pkl
-
-│
-
-├── predictions/
-
-│   └── predictions.csv
-
-│
-
-├── notebooks/
-
-│   └── credit\_scoring.ipynb
-
-│
-
-├── app/
-
-│   └── app.py
-
-│
-
-└── README.md
-
+models/credit_scoring_model.pkl
 ```
 
+A Streamlit web application was developed to allow users to enter customer information and receive a creditworthiness prediction.
 
+The application displays:
 
-\## How to Run
+* Prediction result
+* Creditworthy probability
+* High Risk / Creditworthy classification
 
-
-
-Open Anaconda Prompt and navigate to the project folder:
-
-
-
-```bash
-
-cd "C:\\Users\\ASHOK\\OneDrive\\Documents\\CodeAlpha\\Task1-CreditScoring"
-
-```
-
-
-
-Run the Streamlit application:
-
-
-
-```bash
-
-streamlit run app\\app.py
-
-```
-
-
-
-The application will be available at:
-
-
-
-```text
-
-http://localhost:8501
-
-```
-
+---
 
 ## Streamlit Application
-
-The project includes an interactive Streamlit application for predicting customer creditworthiness.
 
 ### Customer Input
 
@@ -324,43 +181,150 @@ The project includes an interactive Streamlit application for predicting custome
 
 ![Streamlit Prediction Result](screenshots/streamlit-result.png)
 
+---
+
+## Project Structure
+
+```text
+credit-scoring-ml/
+
+├── app/
+│   └── app.py
+│
+├── data/
+│   ├── credit_scoring_dataset.csv
+│   └── new_customers.csv
+│
+├── models/
+│   └── credit_scoring_model.pkl
+│
+├── notebooks/
+│   └── credit_scoring.ipynb
+│
+├── predictions/
+│   └── predictions.csv
+│
+├── screenshots/
+│   ├── streamlit-input.png
+│   └── streamlit-result.png
+│
+├── .gitignore
+├── README.md
+└── requirements.txt
+```
+
+---
+
+## How to Run Locally
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/ashok04-git/credit-scoring-ml.git
+```
+
+### 2. Navigate to the project
+
+```bash
+cd credit-scoring-ml
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Run the Streamlit application
+
+```bash
+streamlit run app/app.py
+```
+
+The application will open in your browser.
+
+---
+
+## Example Prediction
+
+The application accepts customer information such as:
+
+* Age
+* Annual Income
+* Employment Years
+* Loan Amount
+* DTI Ratio
+* Revolving Utilization
+* Credit Lines
+* Credit Limit
+* Late Payments
+* Delinquent Accounts
+* Bankruptcies
+* Credit Score
+
+The trained model then predicts whether the customer is:
+
+```text
+Creditworthy
+```
+
+or
+
+```text
+High Risk
+```
+
+along with the probability of being creditworthy.
+
+---
+
+## Technologies Used
+
+* Python
+* Pandas
+* NumPy
+* Scikit-learn
+* Matplotlib
+* Jupyter Notebook
+* Joblib
+* Streamlit
+* Git
+* GitHub
+
+---
+
 ## Limitations
 
+* The dataset is synthetic and intended for educational purposes.
+* The model should not be used for real-world financial decisions without proper validation and regulatory considerations.
+* Model predictions depend on the quality and distribution of the training data.
 
+---
 
-This is an educational machine learning prototype using a synthetic/constructed dataset.
+## Future Improvements
 
+Possible future improvements include:
 
+* Using a larger real-world dataset
+* Additional feature engineering
+* Comparing additional machine learning algorithms
+* Model explainability using SHAP
+* Improved Streamlit UI
+* Database integration
+* User authentication
+* Model monitoring
+* Automated retraining
 
-The model should \*\*not\*\* be used for real financial approval decisions.
+---
 
+## Author
 
+**Ashok**
 
-\## Future Improvements
+B.Tech — Artificial Intelligence and Machine Learning
 
+---
 
+## License
 
-\* Explainable AI using SHAP
-
-\* Fairness and bias evaluation
-
-\* Model monitoring
-
-\* Larger datasets
-
-\* Improved user interface
-
-\* Cloud deployment
-
-\* API-based prediction service
-
-
-
-\## Conclusion
-
-
-
-This project demonstrates a complete machine learning workflow for creditworthiness classification, from data analysis and feature engineering to model training, evaluation, hyperparameter tuning, model saving, and Streamlit deployment.
-
-
-
+This project is intended for educational and learning purposes.
