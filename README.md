@@ -109,10 +109,10 @@ The following models were evaluated:
 
 The **Tuned Random Forest** was selected as the final model.
 
-The final tuned model achieved:
+### Final Model Performance
 
-* **Accuracy:** 84%
-* **ROC-AUC:** 0.918
+* **Accuracy:** 84.0%
+* **ROC-AUC:** 0.9178
 * **Best Cross-Validation ROC-AUC:** 0.9099
 
 ---
@@ -149,7 +149,7 @@ The tuned Random Forest identified the following features as the most influentia
 4. High Utilization
 5. Late Payments
 
-Other features included annual income, employment years, loan amount, loan-to-income ratio, age, and total credit limit.
+Other important features included annual income, employment years, loan amount, loan-to-income ratio, age, and total credit limit.
 
 ---
 
@@ -255,8 +255,8 @@ The application accepts customer information such as:
 * Loan Amount
 * DTI Ratio
 * Revolving Utilization
-* Credit Lines
-* Credit Limit
+* Open Credit Lines
+* Total Credit Limit
 * Late Payments
 * Delinquent Accounts
 * Bankruptcies
@@ -309,11 +309,21 @@ Possible future improvements include:
 * Additional feature engineering
 * Comparing additional machine learning algorithms
 * Model explainability using SHAP
+* Fairness and bias evaluation
 * Improved Streamlit UI
 * Database integration
 * User authentication
 * Model monitoring
 * Automated retraining
+* API-based prediction service
+
+---
+
+## Conclusion
+
+This project demonstrates a complete machine learning workflow for creditworthiness classification, from data analysis and feature engineering to model training, evaluation, hyperparameter tuning, model saving, and Streamlit deployment.
+
+The final system provides an interactive web application that can predict customer creditworthiness and display the corresponding probability.
 
 ---
 
