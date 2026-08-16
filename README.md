@@ -3,6 +3,13 @@
 
 
 \## Project Overview
+## 🚀 Live Demo
+
+Try the deployed Credit Scoring Prediction System:
+
+**[Launch the Live Application](https://ashok04-git-credit-scoring-ml-appapp-6hh2zz.streamlit.app/)**
+
+The application allows users to enter customer financial information and receive a creditworthiness prediction with a probability score.
 
 
 
