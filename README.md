@@ -305,8 +305,19 @@ http://localhost:8501
 ```
 
 
+## Streamlit Application
 
-\## Limitations
+The project includes an interactive Streamlit application for predicting customer creditworthiness.
+
+### Customer Input
+
+![Streamlit Customer Input](screenshots/streamlit-input.png)
+
+### Prediction Result
+
+![Streamlit Prediction Result](screenshots/streamlit-result.png)
+
+## Limitations
 
 
 
