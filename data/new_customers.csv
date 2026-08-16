@@ -1,0 +1,6 @@
+age,annual_income,employment_years,loan_amount,dti_ratio,revolving_utilization_pct,open_credit_lines,total_credit_limit,late_payments_1yr,delinquent_accounts_2yrs,bankruptcies,credit_score
+25,45000,2,18000,0.35,55,5,30000,2,1,0,650
+42,85000,10,15000,0.18,20,9,80000,0,0,0,780
+55,120000,20,25000,0.12,15,12,150000,0,0,0,820
+31,52000,5,22000,0.3,45,6,45000,1,1,0,690
+48,70000,12,12000,0.2,25,8,70000,0,0,0,760
