@@ -2,7 +2,7 @@
 
 
 
-\## Project Overview
+## Project Overview
 ## 🚀 Live Demo
 
 Try the deployed Credit Scoring Prediction System:
